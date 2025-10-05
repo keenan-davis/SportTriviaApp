@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@drawable/grey_gradient"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HomeActivity">
+
+    <ScrollView
+        android:id="@+id/scrollHomeContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/homeContentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/headerContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:background="#000000"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/topBarContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/red_gradient"
+                    android:paddingTop="15dp"
+                    android:paddingBottom="0dp"
+                    android:layout_marginBottom="0dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/profileSectionContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:layout_marginBottom="15dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/profileContainer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="15dp"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <RelativeLayout
+                                android:id="@+id/profileImageContainer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="4dp"
+                                android:clickable="true"
+                                android:onClick="onProfileClick">
+
+                                <ImageView
+                                    android:id="@+id/playerProfile"
+                                    android:layout_width="35dp"
+                                    android:layout_height="35dp"
+                                    android:background="@drawable/edittext_red_outline"
+                                    android:padding="3dp"
+                                    android:scaleType="fitXY"
+                                    android:src="@drawable/ic_profile" />
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/playerName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="2dp"
+                                android:text="player"
+                                android:textColor="#FFFFFF"
+                                android:textSize="12sp" />
+
+                            <LinearLayout
+                                android:id="@+id/pointsContainer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingTop="1dp"
+                                android:paddingBottom="1dp"
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp"
+                                android:background="#7AA84E"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/playerPoints"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="+0"
+                                    android:textColor="#000000"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/categoryMenuContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:paddingBottom="10dp">
+
+                        <LinearLayout
+                            android:id="@+id/categoryMenuRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:baselineAligned="false">
+
+                            <LinearLayout
+                                android:id="@+id/categoryAll"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:gravity="center_horizontal"
+                                android:onClick="onAllCategoryClick"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/categoryAllText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="All"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:id="@+id/categoryAllIcon"
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_marginTop="5dp"
+                                    android:scaleType="fitXY"
+                                    android:src="@drawable/ic_allcategory" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/categoryEuropean"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:gravity="center_horizontal"
+                                android:onClick="onEuroCategoryClick"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/categoryEuropeanText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="European"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:id="@+id/categoryEuropeanIcon"
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_marginTop="5dp"
+                                    android:scaleType="fitXY"
+                                    android:src="@drawable/ic_europe" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/categoryAmerican"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:gravity="center_horizontal"
+                                android:onClick="onUSACategoryClick"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/categoryAmericanText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="American"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:id="@+id/categoryAmericanIcon"
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_marginTop="5dp"
+                                    android:scaleType="fitXY"
+                                    android:src="@drawable/ic_usa" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/categoryRacing"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:gravity="center_horizontal"
+                                android:onClick="onRacingClick"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/categoryRacingText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Racing"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:id="@+id/categoryRacingIcon"
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_marginTop="5dp"
+                                    android:scaleType="fitXY"
+                                    android:src="@drawable/ic_motorsports" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#333333" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/mainCategoryContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="30dp"
+                android:layout_marginHorizontal="30dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/categoryRowOne"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/categorySoccer"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="16dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/edittext_red_outline"
+                        android:clickable="true"
+                        android:gravity="center_horizontal"
+                        android:onClick="onSoccerClick"
+                        android:orientation="vertical"
+                        android:paddingTop="30dp"
+                        android:paddingBottom="30dp">
+
+                        <ImageView
+                            android:id="@+id/categorySoccerIcon"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="10dp"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/ic_soccer" />
+
+                        <TextView
+                            android:id="@+id/categorySoccerText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Soccer"
+                            android:textColor="#DF0000"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/categoryMotoGP"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/edittext_red_outline"
+                        android:clickable="true"
+                        android:gravity="center_horizontal"
+                        android:onClick="onMotoGPClick"
+                        android:orientation="vertical"
+                        android:paddingTop="30dp"
+                        android:paddingBottom="30dp">
+
+                        <ImageView
+                            android:id="@+id/categoryMotoGPIcon"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="10dp"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/ic_motogp" />
+
+                        <TextView
+                            android:id="@+id/categoryMotoGPText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="MotoGP"
+                            android:textColor="#DF0000"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/categoryRowTwo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="30dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/categoryFormulaOne"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="16dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/edittext_red_outline"
+                        android:clickable="true"
+                        android:gravity="center_horizontal"
+                        android:onClick="onF1Click"
+                        android:orientation="vertical"
+                        android:paddingTop="30dp"
+                        android:paddingBottom="30dp">
+
+                        <ImageView
+                            android:id="@+id/categoryFormulaOneIcon"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="10dp"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/ic_f1" />
+
+                        <TextView
+                            android:id="@+id/categoryFormulaOneText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Formula 1"
+                            android:textColor="#DF0000"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/categoryUSAFootball"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/edittext_red_outline"
+                        android:clickable="true"
+                        android:gravity="center_horizontal"
+                        android:onClick="onUSAFootballClick"
+                        android:orientation="vertical"
+                        android:paddingTop="30dp"
+                        android:paddingBottom="30dp">
+
+                        <ImageView
+                            android:id="@+id/categoryUSAFootballIcon"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="10dp"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/ic_usfootball" />
+
+                        <TextView
+                            android:id="@+id/categoryUSAFootballText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Football"
+                            android:textColor="#DF0000"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/actionButtonsRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/buttonChooseRandom"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#FF1200"
+                        android:paddingTop="15dp"
+                        android:paddingBottom="15dp"
+                        android:text="Choose Random"
+                        android:textAllCaps="false"
+                        android:textColor="#000000"
+                        android:textSize="16sp" />
+
+                    <Button
+                        android:id="@+id/buttonChangeMode"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:backgroundTint="#FF0000"
+                        android:paddingTop="15dp"
+                        android:paddingBottom="15dp"
+                        android:text="Change Mode"
+                        android:textAllCaps="false"
+                        android:textColor="#000000"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/buttonMultiplayerMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="#FF0000"
+                    android:paddingTop="15dp"
+                    android:paddingBottom="15dp"
+                    android:text="Multiplayer"
+                    android:textAllCaps="false"
+                    android:textColor="#000000"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationHome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bottom_nav_background"
+        android:elevation="5dp"
+        app:backgroundTint="#00000000"
+        app:itemIconTint="@color/white"
+        app:itemTextColor="#FFFFFF"
+        app:labelVisibilityMode="auto"
+        app:menu="@menu/bottom_nav_menu" />
+
+</LinearLayout>

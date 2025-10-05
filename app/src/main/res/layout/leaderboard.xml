@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:background="@drawable/grey_gradient"
+    tools:context=".LeaderboardActivity">
+
+    <ScrollView
+        android:id="@+id/scrollLeaderboards"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header Section -->
+            <LinearLayout
+                android:id="@+id/headerContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:background="#000000">
+
+                <LinearLayout
+                    android:id="@+id/headerTopBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/red_gradient"
+                    android:paddingTop="15dp">
+
+                    <LinearLayout
+                        android:id="@+id/backProfileContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="end"
+                        android:layout_marginBottom="15dp">
+
+                        <ImageView
+                            android:id="@+id/btnBack"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_gravity="start"
+                            android:layout_marginLeft="10dp"
+                            android:clickable="true"
+                            android:contentDescription="Back"
+                            android:onClick="onBackButtonClick"
+                            android:src="@drawable/ic_arrow_back" />
+
+                        <LinearLayout
+                            android:id="@+id/playerInfoContainer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:layout_marginEnd="15dp">
+
+                            <RelativeLayout
+                                android:id="@+id/profileContainer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="4dp"
+                                android:clickable="true"
+                                android:onClick="onProfileClick">
+
+                                <ImageView
+                                    android:id="@+id/playerProfile"
+                                    android:layout_width="35dp"
+                                    android:layout_height="35dp"
+                                    android:padding="3dp"
+                                    android:scaleType="fitXY"
+                                    android:src="@drawable/ic_profile"
+                                    android:background="@drawable/edittext_red_outline" />
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/playerName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="2dp"
+                                android:text="Player"
+                                android:textSize="12sp"
+                                android:textColor="#FFFFFF" />
+
+                            <LinearLayout
+                                android:id="@+id/playerPointsContainer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingTop="1dp"
+                                android:paddingBottom="1dp"
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp"
+                                android:background="#7AA84E">
+
+                                <TextView
+                                    android:id="@+id/playerPoints"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="+0"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#000000" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Category Selector -->
+                    <RelativeLayout
+                        android:id="@+id/categoryContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="10dp"
+                        android:gravity="center_vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:baselineAligned="false">
+
+                            <TextView
+                                android:id="@+id/txtLeaderboards"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginBottom="10dp"
+                                android:text="Leaderboards"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="horizontal"
+                                android:baselineAligned="false">
+
+                                <LinearLayout
+                                    android:id="@+id/categoryAll"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center_horizontal"
+                                    android:clickable="true"
+                                    android:onClick="onAllCategoryClick">
+
+                                    <TextView
+                                        android:id="@+id/txtCategoryAll"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="All"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold"
+                                        android:textColor="#FFFFFF" />
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_marginTop="5dp"
+                                        android:scaleType="fitXY"
+                                        android:src="@drawable/ic_allcategory" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/categoryEuropean"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center_horizontal"
+                                    android:clickable="true"
+                                    android:onClick="onEuroCategoryClick">
+
+                                    <TextView
+                                        android:id="@+id/txtCategoryEuropean"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="European"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold"
+                                        android:textColor="#FFFFFF" />
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_marginTop="5dp"
+                                        android:scaleType="fitXY"
+                                        android:src="@drawable/ic_europe" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/categoryAmerican"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center_horizontal"
+                                    android:clickable="true"
+                                    android:onClick="onUSACategoryClick">
+
+                                    <TextView
+                                        android:id="@+id/txtCategoryAmerican"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="American"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold"
+                                        android:textColor="#FFFFFF" />
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_marginTop="5dp"
+                                        android:scaleType="fitXY"
+                                        android:src="@drawable/ic_usa" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/categoryRacing"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center_horizontal"
+                                    android:clickable="true"
+                                    android:onClick="onRacingClick">
+
+                                    <TextView
+                                        android:id="@+id/txtCategoryRacing"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Racing"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold"
+                                        android:textColor="#FFFFFF" />
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_marginTop="5dp"
+                                        android:scaleType="fitXY"
+                                        android:src="@drawable/ic_motorsports" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Filter (Global/Friends) -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="horizontal"
+                                android:baselineAligned="false"
+                                android:paddingTop="25dp">
+
+                                <LinearLayout
+                                    android:id="@+id/filterGlobal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:clickable="true"
+                                    android:onClick="onGlobalClick">
+
+                                    <TextView
+                                        android:id="@+id/txtFilterGlobal"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Global"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold"
+                                        android:textColor="#FFFFFF" />
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_marginLeft="20dp"
+                                        android:scaleType="fitXY"
+                                        android:src="@drawable/ic_globe" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/filterFriends"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:clickable="true"
+                                    android:onClick="onFriendsClick">
+
+                                    <TextView
+                                        android:id="@+id/txtFilterFriends"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Friends"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold"
+                                        android:textColor="#FFFFFF" />
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_marginLeft="20dp"
+                                        android:scaleType="fitXY"
+                                        android:src="@drawable/ic_friends" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Rank / Points Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardRankPoints"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#00000000"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <ImageView
+                        android:id="@+id/iconTrophy"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginBottom="24dp"
+                        android:contentDescription="Trophy Icon"
+                        android:src="@drawable/ic_trophy" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="4dp"
+                                android:text="Your Rank"
+                                android:textSize="16sp"
+                                android:textColor="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/txtYourRank"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:textSize="28sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="60dp"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:background="#FF9999" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="4dp"
+                                android:text="Your Points"
+                                android:textSize="16sp"
+                                android:textColor="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/txtYourPoints"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:textSize="28sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Top Players Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardTopPlayers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#00222222"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Top Players"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="Player Points"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:baselineAligned="false">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtLBPlayerName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Player Name"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="#666666" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="end">
+
+                            <TextView
+                                android:id="@+id/txtLBPlayerScore"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Score"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
